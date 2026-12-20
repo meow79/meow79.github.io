@@ -31,9 +31,10 @@ def create_app(test_config=None):
 
     db.init_app(app)
 
-    from . import auth_yandex
+    from . import auth_yandex, fs_game
 
     app.register_blueprint(auth_yandex.bp)
+    app.register_blueprint(fs_game.bp)
 
     @app.route("/")
     def index():

@@ -1,0 +1,21 @@
+body {
+  background-color: black;
+  color: white;
+  font-family: monospace;
+}
+
+.col-1-8 {
+  flex: 0 0 auto;
+  width: 12.5%;
+}
+
+.prompt {
+  color: greenyellow;
+}
+
+ul.entries {
+  padding: 0;
+  li {
+    list-style-type: none;
+  }
+}
