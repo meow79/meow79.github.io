@@ -1,0 +1,198 @@
+{
+  "name": "/",
+  "type": "dir",
+  "children": [
+    {
+      "name": "boot",
+      "type": "dir",
+      "children": [
+        {
+          "name": "grub",
+          "type": "dir",
+          "children": [{ "name": "grub.cfg", "type": "file" }]
+        },
+        { "name": "vmlinuz-6.8.0", "type": "file" },
+        { "name": "initrd.img-6.8.0", "type": "file" }
+      ]
+    },
+    {
+      "name": "dev",
+      "type": "dir",
+      "children": [
+        { "name": "null", "type": "file" },
+        { "name": "zero", "type": "file" },
+        { "name": "random", "type": "file" },
+        { "name": "urandom", "type": "file" },
+        { "name": "sda", "type": "file" },
+        { "name": "tty", "type": "file" }
+      ]
+    },
+    {
+      "name": "etc",
+      "type": "dir",
+      "children": [
+        {
+          "name": "apt",
+          "type": "dir",
+          "children": [{ "name": "sources.list", "type": "file" }]
+        },
+        {
+          "name": "network",
+          "type": "dir",
+          "children": [{ "name": "interfaces", "type": "file" }]
+        },
+        {
+          "name": "ssh",
+          "type": "dir",
+          "children": [{ "name": "sshd_config", "type": "file" }]
+        },
+        {
+          "name": "systemd",
+          "type": "dir",
+          "children": [
+            {
+              "name": "system",
+              "type": "dir",
+              "children": [{ "name": "ssh.service", "type": "file" }]
+            }
+          ]
+        },
+        { "name": "crontab", "type": "file" },
+        { "name": "fstab", "type": "file" },
+        { "name": "group", "type": "file" },
+        { "name": "gshadow", "type": "file" },
+        { "name": "hostname", "type": "file" },
+        { "name": "hosts", "type": "file" },
+        { "name": "motd", "type": "file" },
+        { "name": "os-release", "type": "file" },
+        { "name": "passwd", "type": "file" },
+        { "name": "resolv.conf", "type": "file" },
+        { "name": "shadow", "type": "file" },
+        { "name": "shells", "type": "file" },
+        { "name": "sudoers", "type": "file" },
+        { "name": "timezone", "type": "file" }
+      ]
+    },
+    {
+      "name": "home",
+      "type": "dir",
+      "children": [
+        {
+          "name": "user",
+          "type": "dir",
+          "children": [
+            {
+              "name": ".ssh",
+              "type": "dir",
+              "children": [{ "name": "authorized_keys", "type": "file" }]
+            },
+            {
+              "name": "Documents",
+              "type": "dir",
+              "children": [{ "name": "notes.txt", "type": "file" }]
+            },
+            {
+              "name": "projects",
+              "type": "dir",
+              "children": [{ "name": "app.py", "type": "file" }]
+            },
+            { "name": ".bashrc", "type": "file" },
+            { "name": ".profile", "type": "file" }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "proc",
+      "type": "dir",
+      "children": [
+        {
+          "name": "net",
+          "type": "dir",
+          "children": [
+            { "name": "dev", "type": "file" },
+            { "name": "route", "type": "file" }
+          ]
+        },
+        {
+          "name": "self",
+          "type": "dir",
+          "children": [
+            { "name": "environ", "type": "file" },
+            { "name": "status", "type": "file" }
+          ]
+        },
+        {
+          "name": "sys",
+          "type": "dir",
+          "children": [
+            {
+              "name": "vm",
+              "type": "dir",
+              "children": [{ "name": "swappiness", "type": "file" }]
+            }
+          ]
+        },
+        { "name": "cpuinfo", "type": "file" },
+        { "name": "loadavg", "type": "file" },
+        { "name": "meminfo", "type": "file" },
+        { "name": "mounts", "type": "file" },
+        { "name": "uptime", "type": "file" },
+        { "name": "version", "type": "file" }
+      ]
+    },
+    { "name": "root", "type": "dir", "children": [{ "name": ".bashrc", "type": "file" }] },
+    { "name": "tmp", "type": "dir", "children": [] },
+    {
+      "name": "usr",
+      "type": "dir",
+      "children": [
+        {
+          "name": "bin",
+          "type": "dir",
+          "children": [
+            { "name": "bash", "type": "file" },
+            { "name": "cat", "type": "file" },
+            { "name": "grep", "type": "file" },
+            { "name": "ls", "type": "file" },
+            { "name": "python3", "type": "file" },
+            { "name": "ssh", "type": "file" }
+          ]
+        },
+        { "name": "lib", "type": "dir", "children": [] },
+        { "name": "share", "type": "dir", "children": [] }
+      ]
+    },
+    {
+      "name": "var",
+      "type": "dir",
+      "children": [
+        {
+          "name": "log",
+          "type": "dir",
+          "children": [
+            { "name": "auth.log", "type": "file" },
+            { "name": "kern.log", "type": "file" },
+            { "name": "syslog", "type": "file" }
+          ]
+        },
+        {
+          "name": "spool",
+          "type": "dir",
+          "children": [
+            {
+              "name": "cron",
+              "type": "dir",
+              "children": [{ "name": "crontab", "type": "file" }]
+            }
+          ]
+        },
+        { "name": "tmp", "type": "dir", "children": [] }
+      ]
+    },
+    { "name": "opt", "type": "dir", "children": [] },
+    { "name": "srv", "type": "dir", "children": [] },
+    { "name": "mnt", "type": "dir", "children": [] },
+    { "name": "media", "type": "dir", "children": [] }
+  ]
+}
