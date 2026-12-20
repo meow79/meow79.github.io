@@ -9,7 +9,8 @@ body {
   width: 12.5%;
 }
 
-.prompt {
+.prompt,
+#task_prompt {
   color: greenyellow;
 }
 

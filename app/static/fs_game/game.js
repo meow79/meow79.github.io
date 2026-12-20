@@ -1,3 +1,5 @@
+import { tasks } from "./tasks.js";
+
 function updateView() {
   // Update columns
   const curNode = currentState.currentNode;
@@ -69,6 +71,7 @@ function linkParents(node, parent = null) {
 
 function keyHandler(event) {
   const { currentNode, selectedIndex } = currentState;
+  // Navigation
   if (event.code == "KeyH" || event.code == "ArrowLeft") {
     const parent = currentNode.parent;
     if (parent) {
@@ -93,21 +96,50 @@ function keyHandler(event) {
     event.code == "Enter"
   ) {
     const selectedNode = currentNode.children[selectedIndex];
-    if (selectedNode.children) {
+    if (selectedNode.type == "file") checkAnswer();
+    else if (selectedNode.children) {
       currentState.currentNode = selectedNode;
       currentState.selectedIndex = 0;
       updateView();
     }
   }
+  // Task skip
+  else if (event.code == "KeyN") {
+    updateTask();
+  }
+}
+
+function checkAnswer() {
+  const selectedNode =
+    currentState.currentNode.children[currentState.selectedIndex];
+  const taskRightOrNotElem = document.getElementById("task_right_or_not");
+
+  if (getPath(selectedNode) == currentTask.answer) {
+    taskRightOrNotElem.textContent = "Верно";
+    taskRightOrNotElem.style.color = "lightgreen";
+    updateTask();
+  } else {
+    taskRightOrNotElem.textContent = "Не тот файл";
+    taskRightOrNotElem.style.color = "red";
+  }
+}
+
+function updateTask() {
+  currentTask = tasks[Math.floor(Math.random() * tasks.length)];
+  const taskPromptElem = document.getElementById("task_prompt");
+  taskPromptElem.textContent = currentTask.prompt;
 }
 
 const response = await fetch("static/fs_game/filesystem.json");
+// Global variables
 const tree = linkParents(await response.json());
 const currentState = {
   currentNode: tree,
   selectedIndex: 0,
 };
+let currentTask = null;
 
 document.addEventListener("keydown", keyHandler);
 
 updateView();
+updateTask();
