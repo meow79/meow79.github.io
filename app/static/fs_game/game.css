@@ -37,3 +37,8 @@ ul.entries {
     background-color: #2f3b59;
   }
 }
+
+#children_col pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
