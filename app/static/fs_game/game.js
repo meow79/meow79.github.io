@@ -26,14 +26,14 @@ function updateView() {
   const selectedLiCur = Array.from(currentUl.children).find(
     (li) => li.textContent == selectedNode.name,
   );
-  selectedLiCur.style.backgroundColor = "blue";
+  selectedLiCur.className += " selected";
 
   if (curNode.parent) {
     const leftUl = leftCol.children[0];
     const selectedLiLeft = Array.from(leftUl.children).find(
       (li) => li.textContent == curNode.name,
     );
-    selectedLiLeft.style.backgroundColor = "blue";
+    selectedLiLeft.className += " selected";
   }
 }
 
@@ -41,11 +41,10 @@ function updateCol(col, entries) {
   const ul = document.createElement("ul");
   ul.className = "entries";
 
-  let names = entries.map((entry) => entry.name);
-
-  names.forEach((name) => {
+  entries.forEach((entry) => {
     const li = document.createElement("li");
-    li.textContent = name;
+    li.textContent = entry.name;
+    li.className = "entry-" + entry.type;
     ul.append(li);
   });
 

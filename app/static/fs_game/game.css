@@ -1,6 +1,6 @@
 body {
-  background-color: black;
-  color: white;
+  background-color: #111318;
+  color: #d7dae0;
   font-family: monospace;
 }
 
@@ -18,5 +18,12 @@ ul.entries {
   padding: 0;
   li {
     list-style-type: none;
+  }
+
+  .entry-dir {
+    color: #7aa2f7;
+  }
+  .selected {
+    background-color: #2f3b59;
   }
 }
