@@ -2,11 +2,13 @@ import os
 
 from flask import Flask, redirect, url_for
 from dotenv import load_dotenv
+from pathlib import Path
 from os import getenv
 
 
 def create_app(test_config=None):
-    load_dotenv()
+    env_path = Path(__file__).resolve().parent.parent / ".env"
+    load_dotenv(dotenv_path=env_path)
 
     # create and configure the app
     app = Flask(__name__, instance_relative_config=True)
