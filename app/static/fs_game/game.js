@@ -1,24 +1,36 @@
 import { tasks } from "./tasks.js";
 
 function updateView() {
-  // Update columns
   const curNode = currentState.currentNode;
   const selectedNode = curNode.children[currentState.selectedIndex];
 
   const leftCol = document.getElementById("parent_col");
   const currentCol = document.getElementById("current_col");
   const rightCol = document.getElementById("children_col");
+  const selectedPath = document.getElementById("selected_path");
 
+  // Update columns
   const leftEntries = curNode.parent?.children ?? [];
-  const curEntries = curNode.children;
-  const rightEntries = selectedNode.children ?? [{ name: "need add content" }];
-
   updateCol(leftCol, leftEntries);
+
+  const curEntries = curNode.children;
+  // Empty directory selected
+  if (curEntries.length == 0) {
+    updateCol(currentCol, [{ name: "empty", type: "empty-directory-child" }]);
+    updateCol(rightCol, []);
+    selectedPath.textContent = getPath(curNode, "/");
+    return;
+  }
   updateCol(currentCol, curEntries);
+
+  let rightEntries = null;
+  if (selectedNode.type == "file")
+    rightEntries = [{ name: "need add content" }];
+  else if (selectedNode.children.length == 0)
+    rightEntries = [{ name: "empty", type: "empty-directory-child" }];
+  else rightEntries = selectedNode.children;
   updateCol(rightCol, rightEntries);
 
-  // Update path
-  const selectedPath = document.getElementById("selected_path");
   selectedPath.textContent = getPath(selectedNode);
 
   // Highlite selected path
@@ -26,14 +38,14 @@ function updateView() {
   const selectedLiCur = Array.from(currentUl.children).find(
     (li) => li.textContent == selectedNode.name,
   );
-  selectedLiCur.className += " selected";
+  selectedLiCur.classList.add("selected");
 
   if (curNode.parent) {
     const leftUl = leftCol.children[0];
     const selectedLiLeft = Array.from(leftUl.children).find(
       (li) => li.textContent == curNode.name,
     );
-    selectedLiLeft.className += " selected";
+    selectedLiLeft.classList.add("selected");
   }
 }
 
@@ -94,6 +106,11 @@ function keyHandler(event) {
     event.code == "ArrowRight" ||
     event.code == "Enter"
   ) {
+    // Empty directory selected
+    if (currentNode.children.length == 0) {
+      return;
+    }
+
     const selectedNode = currentNode.children[selectedIndex];
     if (selectedNode.type == "file") checkAnswer();
     else if (selectedNode.children) {
@@ -115,11 +132,13 @@ function checkAnswer() {
 
   if (getPath(selectedNode) == currentTask.answer) {
     taskRightOrNotElem.textContent = "Верно";
-    taskRightOrNotElem.style.color = "lightgreen";
+    taskRightOrNotElem.classList.remove("wrong");
+    taskRightOrNotElem.classList.add("right");
     updateTask();
   } else {
     taskRightOrNotElem.textContent = "Не тот файл";
-    taskRightOrNotElem.style.color = "red";
+    taskRightOrNotElem.classList.remove("right");
+    taskRightOrNotElem.classList.add("wrong");
   }
 }
 
@@ -127,6 +146,11 @@ function updateTask() {
   currentTask = tasks[Math.floor(Math.random() * tasks.length)];
   const taskPromptElem = document.getElementById("task_prompt");
   taskPromptElem.textContent = currentTask.prompt;
+
+  const taskRightOrNotElem = document.getElementById("task_right_or_not");
+  taskRightOrNotElem.textContent = "Выбери файл";
+  taskRightOrNotElem.classList.remove("right");
+  taskRightOrNotElem.classList.remove("wrong");
 }
 
 const response = await fetch("static/fs_game/filesystem.json");
