@@ -59,7 +59,7 @@ def callback():
         session.clear()
         session["user_id"] = user["id"]
 
-        return "Success"
+        return redirect(url_for("fs_game.game"))
 
 
 @bp.route("/logout")
