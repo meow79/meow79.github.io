@@ -23,13 +23,16 @@ function updateView() {
   }
   updateCol(currentCol, curEntries);
 
-  let rightEntries = null;
-  if (selectedNode.type == "file")
-    rightEntries = [{ name: "need add content" }];
-  else if (selectedNode.children.length == 0)
-    rightEntries = [{ name: "empty", type: "empty-directory-child" }];
-  else rightEntries = selectedNode.children;
-  updateCol(rightCol, rightEntries);
+  if (selectedNode.type == "file") {
+    const fileContent = document.createElement("pre");
+    fileContent.textContent = selectedNode.content ?? "(no content)";
+    rightCol.replaceChildren(fileContent);
+  } else {
+    const rightEntries = selectedNode.children.length
+      ? selectedNode.children
+      : [{ name: "empty", type: "empty-directory-child" }];
+    updateCol(rightCol, rightEntries);
+  }
 
   selectedPath.textContent = getPath(selectedNode);
 
@@ -146,11 +149,6 @@ function updateTask() {
   currentTask = tasks[Math.floor(Math.random() * tasks.length)];
   const taskPromptElem = document.getElementById("task_prompt");
   taskPromptElem.textContent = currentTask.prompt;
-
-  const taskRightOrNotElem = document.getElementById("task_right_or_not");
-  taskRightOrNotElem.textContent = "Выбери файл";
-  taskRightOrNotElem.classList.remove("right");
-  taskRightOrNotElem.classList.remove("wrong");
 }
 
 const response = await fetch("static/fs_game/filesystem.json");

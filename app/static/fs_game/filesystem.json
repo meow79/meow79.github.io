@@ -9,22 +9,36 @@
         {
           "name": "grub",
           "type": "dir",
-          "children": [{ "name": "grub.cfg", "type": "file" }]
+          "children": [
+            {
+              "name": "grub.cfg",
+              "type": "file",
+              "content": "set default=0\nset timeout=5\nmenuentry 'Linux' {\n  linux /vmlinuz-6.8.0 root=/dev/sda1 ro quiet\n  initrd /initrd.img-6.8.0\n}"
+            }
+          ]
         },
-        { "name": "vmlinuz-6.8.0", "type": "file" },
-        { "name": "initrd.img-6.8.0", "type": "file" }
+        {
+          "name": "vmlinuz-6.8.0",
+          "type": "file",
+          "content": "[binary kernel image]\nELF 64-bit LSB executable, x86-64"
+        },
+        {
+          "name": "initrd.img-6.8.0",
+          "type": "file",
+          "content": "[compressed initramfs image]\ngzip compressed data"
+        }
       ]
     },
     {
       "name": "dev",
       "type": "dir",
       "children": [
-        { "name": "null", "type": "file" },
-        { "name": "zero", "type": "file" },
-        { "name": "random", "type": "file" },
-        { "name": "urandom", "type": "file" },
-        { "name": "sda", "type": "file" },
-        { "name": "tty", "type": "file" }
+        { "name": "null", "type": "file", "content": "[character device]\nDiscards all data written to it." },
+        { "name": "zero", "type": "file", "content": "[character device]\nProduces a stream of null bytes." },
+        { "name": "random", "type": "file", "content": "[character device]\nProduces random bytes from entropy pool." },
+        { "name": "urandom", "type": "file", "content": "[character device]\nProduces pseudo-random bytes." },
+        { "name": "sda", "type": "file", "content": "[block device]\nDisk device /dev/sda, 64G." },
+        { "name": "tty", "type": "file", "content": "[character device]\nControlling terminal for current process." }
       ]
     },
     {
@@ -34,17 +48,35 @@
         {
           "name": "apt",
           "type": "dir",
-          "children": [{ "name": "sources.list", "type": "file" }]
+          "children": [
+            {
+              "name": "sources.list",
+              "type": "file",
+              "content": "deb http://archive.ubuntu.com/ubuntu noble main restricted universe multiverse\ndeb http://security.ubuntu.com/ubuntu noble-security main restricted universe multiverse"
+            }
+          ]
         },
         {
           "name": "network",
           "type": "dir",
-          "children": [{ "name": "interfaces", "type": "file" }]
+          "children": [
+            {
+              "name": "interfaces",
+              "type": "file",
+              "content": "auto lo\niface lo inet loopback\n\nauto eth0\niface eth0 inet dhcp"
+            }
+          ]
         },
         {
           "name": "ssh",
           "type": "dir",
-          "children": [{ "name": "sshd_config", "type": "file" }]
+          "children": [
+            {
+              "name": "sshd_config",
+              "type": "file",
+              "content": "Port 22\nProtocol 2\nPermitRootLogin prohibit-password\nPasswordAuthentication yes\nPubkeyAuthentication yes\nX11Forwarding no\nSubsystem sftp /usr/lib/openssh/sftp-server"
+            }
+          ]
         },
         {
           "name": "systemd",
@@ -53,24 +85,62 @@
             {
               "name": "system",
               "type": "dir",
-              "children": [{ "name": "ssh.service", "type": "file" }]
+              "children": [
+                {
+                  "name": "ssh.service",
+                  "type": "file",
+                  "content": "[Unit]\nDescription=OpenBSD Secure Shell server\nAfter=network.target\n\n[Service]\nExecStart=/usr/sbin/sshd -D\nRestart=on-failure\n\n[Install]\nWantedBy=multi-user.target"
+                }
+              ]
             }
           ]
         },
-        { "name": "crontab", "type": "file" },
-        { "name": "fstab", "type": "file" },
-        { "name": "group", "type": "file" },
-        { "name": "gshadow", "type": "file" },
-        { "name": "hostname", "type": "file" },
-        { "name": "hosts", "type": "file" },
-        { "name": "motd", "type": "file" },
-        { "name": "os-release", "type": "file" },
-        { "name": "passwd", "type": "file" },
-        { "name": "resolv.conf", "type": "file" },
-        { "name": "shadow", "type": "file" },
-        { "name": "shells", "type": "file" },
-        { "name": "sudoers", "type": "file" },
-        { "name": "timezone", "type": "file" }
+        {
+          "name": "crontab",
+          "type": "file",
+          "content": "SHELL=/bin/sh\nPATH=/usr/local/sbin:/usr/local/bin:/sbin:/bin:/usr/sbin:/usr/bin\n\n17 * * * * root cd / && run-parts --report /etc/cron.hourly"
+        },
+        {
+          "name": "fstab",
+          "type": "file",
+          "content": "# <file system>  <mount point>  <type>  <options>  <dump>  <pass>\nUUID=3f8a2c1d-9b4e-4a7f-a2d1-111111111111  /      ext4  errors=remount-ro  0  1\nUUID=7c2d9e4a-1b2c-3d4e-5f6a-222222222222  /boot  ext4  defaults           0  2\nUUID=aaaa-bbbb                             none   swap  sw                 0  0"
+        },
+        { "name": "group", "type": "file", "content": "root:x:0:\nsudo:x:27:user\nusers:x:100:\nuser:x:1000:" },
+        { "name": "gshadow", "type": "file", "content": "root:*::\nsudo:*::user\nusers:*::\nuser:!::" },
+        { "name": "hostname", "type": "file", "content": "device\n" },
+        {
+          "name": "hosts",
+          "type": "file",
+          "content": "127.0.0.1   localhost\n127.0.1.1   device\n\n::1         localhost ip6-localhost ip6-loopback\nff02::1     ip6-allnodes\nff02::2     ip6-allrouters"
+        },
+        { "name": "motd", "type": "file", "content": "Welcome to Ubuntu 24.04 LTS\n\n * Documentation:  https://help.ubuntu.com\n" },
+        {
+          "name": "os-release",
+          "type": "file",
+          "content": "NAME=\"Ubuntu\"\nVERSION=\"24.04 LTS (Noble Numbat)\"\nID=ubuntu\nID_LIKE=debian\nPRETTY_NAME=\"Ubuntu 24.04 LTS\"\nVERSION_ID=\"24.04\"\nHOME_URL=\"https://www.ubuntu.com/\""
+        },
+        {
+          "name": "passwd",
+          "type": "file",
+          "content": "root:x:0:0:root:/root:/bin/bash\ndaemon:x:1:1:daemon:/usr/sbin:/usr/sbin/nologin\nsshd:x:106:65534::/run/sshd:/usr/sbin/nologin\nuser:x:1000:1000:User:/home/user:/bin/bash"
+        },
+        {
+          "name": "resolv.conf",
+          "type": "file",
+          "content": "# Generated resolver configuration\nnameserver 1.1.1.1\nnameserver 8.8.8.8\nsearch localdomain"
+        },
+        {
+          "name": "shadow",
+          "type": "file",
+          "content": "root:$y$j9T$abc123$QWERTYHASH:19890:0:99999:7:::\ndaemon:*:19890:0:99999:7:::\nsshd:*:19890:0:99999:7:::\nuser:$y$j9T$def456$ASDFGHASH:19890:0:99999:7:::"
+        },
+        { "name": "shells", "type": "file", "content": "/bin/sh\n/bin/bash\n/usr/bin/bash\n/usr/bin/sh\n" },
+        {
+          "name": "sudoers",
+          "type": "file",
+          "content": "# /etc/sudoers\nroot    ALL=(ALL:ALL) ALL\n%sudo   ALL=(ALL:ALL) ALL\n\n@includedir /etc/sudoers.d"
+        },
+        { "name": "timezone", "type": "file", "content": "Europe/Moscow\n" }
       ]
     },
     {
@@ -84,20 +154,46 @@
             {
               "name": ".ssh",
               "type": "dir",
-              "children": [{ "name": "authorized_keys", "type": "file" }]
+              "children": [
+                {
+                  "name": "authorized_keys",
+                  "type": "file",
+                  "content": "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIExampleKeyForDemo user@laptop"
+                }
+              ]
             },
             {
               "name": "Documents",
               "type": "dir",
-              "children": [{ "name": "notes.txt", "type": "file" }]
+              "children": [
+                {
+                  "name": "notes.txt",
+                  "type": "file",
+                  "content": "TODO:\n- finish filesystem game\n- add more tasks\n- drink tea"
+                }
+              ]
             },
             {
               "name": "projects",
               "type": "dir",
-              "children": [{ "name": "app.py", "type": "file" }]
+              "children": [
+                {
+                  "name": "app.py",
+                  "type": "file",
+                  "content": "from flask import Flask\n\napp = Flask(__name__)\n\n@app.route('/')\ndef hello():\n    return 'Hello, world!'\n"
+                }
+              ]
             },
-            { "name": ".bashrc", "type": "file" },
-            { "name": ".profile", "type": "file" }
+            {
+              "name": ".bashrc",
+              "type": "file",
+              "content": "# ~/.bashrc\nexport PATH=\"$HOME/.local/bin:$PATH\"\nalias ll='ls -alF'\nalias gs='git status'\n"
+            },
+            {
+              "name": ".profile",
+              "type": "file",
+              "content": "# ~/.profile\nif [ -n \"$BASH_VERSION\" ]; then\n  if [ -f \"$HOME/.bashrc\" ]; then\n    . \"$HOME/.bashrc\"\n  fi\nfi\n"
+            }
           ]
         }
       ]
@@ -110,16 +206,32 @@
           "name": "net",
           "type": "dir",
           "children": [
-            { "name": "dev", "type": "file" },
-            { "name": "route", "type": "file" }
+            {
+              "name": "dev",
+              "type": "file",
+              "content": "Inter-|   Receive                                                |  Transmit\n face |bytes    packets errs drop fifo frame compressed multicast|bytes    packets errs drop fifo colls carrier compressed\n    lo:  102400    1200    0    0    0     0          0         0   102400    1200    0    0    0     0       0          0\n  eth0: 9876543   54321    0    0    0     0          0       120  1234567   23456    0    0    0     0       0          0"
+            },
+            {
+              "name": "route",
+              "type": "file",
+              "content": "Iface\tDestination\tGateway \tFlags\tRefCnt\tUse\tMetric\tMask\t\tMTU\tWindow\tIRTT\ndefault\t00000000\t0101A8C0\t0003\t0\t0\t100\t00000000\t0\t0\t0\neth0\t0001A8C0\t00000000\t0001\t0\t0\t100\t00FFFFFF\t0\t0\t0"
+            }
           ]
         },
         {
           "name": "self",
           "type": "dir",
           "children": [
-            { "name": "environ", "type": "file" },
-            { "name": "status", "type": "file" }
+            {
+              "name": "environ",
+              "type": "file",
+              "content": "USER=user\u0000HOME=/home/user\u0000SHELL=/bin/bash\u0000PATH=/usr/bin:/bin\u0000LANG=en_US.UTF-8\u0000"
+            },
+            {
+              "name": "status",
+              "type": "file",
+              "content": "Name:\tbash\nUmask:\t0022\nState:\tS (sleeping)\nPid:\t1337\nPPid:\t1200\nUid:\t1000\t1000\t1000\t1000\nGid:\t1000\t1000\t1000\t1000\nThreads:\t1"
+            }
           ]
         },
         {
@@ -129,19 +241,47 @@
             {
               "name": "vm",
               "type": "dir",
-              "children": [{ "name": "swappiness", "type": "file" }]
+              "children": [
+                { "name": "swappiness", "type": "file", "content": "60\n" }
+              ]
             }
           ]
         },
-        { "name": "cpuinfo", "type": "file" },
-        { "name": "loadavg", "type": "file" },
-        { "name": "meminfo", "type": "file" },
-        { "name": "mounts", "type": "file" },
-        { "name": "uptime", "type": "file" },
-        { "name": "version", "type": "file" }
+        {
+          "name": "cpuinfo",
+          "type": "file",
+          "content": "processor\t: 0\nvendor_id\t: GenuineIntel\nmodel name\t: Intel(R) Core(TM) i7-8650U CPU @ 1.90GHz\ncpu cores\t: 4\nsiblings\t: 8\nflags\t\t: fpu vme de pse tsc msr pae mce cx8 apic sep mtrr\nbogomips\t: 4224.00"
+        },
+        { "name": "loadavg", "type": "file", "content": "0.12 0.08 0.05 1/234 5678\n" },
+        {
+          "name": "meminfo",
+          "type": "file",
+          "content": "MemTotal:       16384256 kB\nMemFree:         2456780 kB\nMemAvailable:    8123456 kB\nBuffers:          512000 kB\nCached:          4234567 kB\nSwapTotal:       4194304 kB\nSwapFree:        4194304 kB"
+        },
+        {
+          "name": "mounts",
+          "type": "file",
+          "content": "/dev/sda1 / ext4 rw,relatime,errors=remount-ro 0 0\nproc /proc proc rw,nosuid,nodev,noexec,relatime 0 0\nsysfs /sys sysfs rw,nosuid,nodev,noexec,relatime 0 0\ntmpfs /tmp tmpfs rw,nosuid,nodev 0 0"
+        },
+        { "name": "uptime", "type": "file", "content": "12345.67 45678.90\n" },
+        {
+          "name": "version",
+          "type": "file",
+          "content": "Linux version 6.8.0-31-generic (buildd@lcy02-amd64-080) (gcc 13.2.0, GNU ld 2.42) #31-Ubuntu SMP PREEMPT_DYNAMIC"
+        }
       ]
     },
-    { "name": "root", "type": "dir", "children": [{ "name": ".bashrc", "type": "file" }] },
+    {
+      "name": "root",
+      "type": "dir",
+      "children": [
+        {
+          "name": ".bashrc",
+          "type": "file",
+          "content": "# ~/.bashrc for root\nexport PS1='\\u@\\h:\\w# '\nalias ll='ls -alF'\n"
+        }
+      ]
+    },
     { "name": "tmp", "type": "dir", "children": [] },
     {
       "name": "usr",
@@ -151,12 +291,12 @@
           "name": "bin",
           "type": "dir",
           "children": [
-            { "name": "bash", "type": "file" },
-            { "name": "cat", "type": "file" },
-            { "name": "grep", "type": "file" },
-            { "name": "ls", "type": "file" },
-            { "name": "python3", "type": "file" },
-            { "name": "ssh", "type": "file" }
+            { "name": "bash", "type": "file", "content": "[ELF binary]\n/usr/bin/bash: ELF 64-bit LSB pie executable, x86-64" },
+            { "name": "cat", "type": "file", "content": "[ELF binary]\n/usr/bin/cat: ELF 64-bit LSB pie executable, x86-64" },
+            { "name": "grep", "type": "file", "content": "[ELF binary]\n/usr/bin/grep: ELF 64-bit LSB pie executable, x86-64" },
+            { "name": "ls", "type": "file", "content": "[ELF binary]\n/usr/bin/ls: ELF 64-bit LSB pie executable, x86-64" },
+            { "name": "python3", "type": "file", "content": "[ELF binary]\n/usr/bin/python3: symbolic link target to Python 3.12 interpreter" },
+            { "name": "ssh", "type": "file", "content": "[ELF binary]\n/usr/bin/ssh: ELF 64-bit LSB pie executable, x86-64" }
           ]
         },
         { "name": "lib", "type": "dir", "children": [] },
@@ -171,9 +311,21 @@
           "name": "log",
           "type": "dir",
           "children": [
-            { "name": "auth.log", "type": "file" },
-            { "name": "kern.log", "type": "file" },
-            { "name": "syslog", "type": "file" }
+            {
+              "name": "auth.log",
+              "type": "file",
+              "content": "Dec 21 02:10:01 device sshd[1024]: Accepted publickey for user from 192.168.1.10 port 51422 ssh2\nDec 21 02:10:01 device sshd[1024]: pam_unix(sshd:session): session opened for user user(uid=1000)\nDec 21 02:15:43 device sudo:    user : TTY=pts/0 ; PWD=/home/user ; USER=root ; COMMAND=/usr/bin/apt update\nDec 21 02:15:43 device sudo: pam_unix(sudo:session): session opened for user root(uid=0)"
+            },
+            {
+              "name": "kern.log",
+              "type": "file",
+              "content": "Dec 21 01:00:00 device kernel: [    0.000000] Linux version 6.8.0-31-generic\nDec 21 01:00:01 device kernel: [    1.234567] eth0: Link is Up - 1Gbps/Full\nDec 21 01:00:02 device kernel: [    2.345678] EXT4-fs (sda1): mounted filesystem with ordered data mode"
+            },
+            {
+              "name": "syslog",
+              "type": "file",
+              "content": "Dec 21 02:00:01 device systemd[1]: Started Daily apt download activities.\nDec 21 02:10:01 device sshd[1024]: Accepted publickey for user from 192.168.1.10 port 51422 ssh2\nDec 21 02:17:00 device CRON[2048]: (root) CMD (cd / && run-parts --report /etc/cron.hourly)"
+            }
           ]
         },
         {
@@ -183,7 +335,13 @@
             {
               "name": "cron",
               "type": "dir",
-              "children": [{ "name": "crontab", "type": "file" }]
+              "children": [
+                {
+                  "name": "crontab",
+                  "type": "file",
+                  "content": "# user crontab\n0 9 * * * /usr/bin/python3 /home/user/projects/app.py >> /tmp/app.log 2>&1\n"
+                }
+              ]
             }
           ]
         },
